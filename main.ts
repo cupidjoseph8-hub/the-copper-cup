@@ -1,14 +1,11 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// The Copper Cup: the hand-in program for make.fun's best-soccer-game bounty.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// The game itself is game/, plain static files a desktop browser loads offline (index.html and
+// its ES modules, no library and no network request). This program copies game/ and screenshots/
+// from beside itself to /output and writes /output/dossier.json, the summary the judge reads,
+// with the vendored make.fun library. It is Node 22, standard library only.
+//
+// Serve the game locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -18,6 +15,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
+
+const ENTRY_NAME = 'The Copper Cup';
+const ENTRY_COMPETITION = 'best-soccer-game-20261207-1600';
+console.log(`main.ts: handing in ${ENTRY_NAME} for ${ENTRY_COMPETITION}`);
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
